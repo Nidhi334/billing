@@ -1793,6 +1793,7 @@ public class BillingPanel extends JPanel {
             isUpdatingCustomerCombo = false;
         }
         calculateTotals();
+        updateCashCalculations();
         loadProductCache();
         focusBarcodeField();
     }
