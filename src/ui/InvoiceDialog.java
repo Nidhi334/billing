@@ -114,17 +114,17 @@ public class InvoiceDialog extends JDialog {
         // =========================================================================
         // 3. FOOTER: High-Contrast Pill Action Buttons (Guaranteed Visibility)
         // =========================================================================
-        JPanel footer = new JPanel(new BorderLayout());
+        JPanel footer = new JPanel(new BorderLayout(0, 6));
         footer.setOpaque(false);
         footer.setBorder(new EmptyBorder(6, 0, 0, 0));
 
-        // Format hint badge on left
-        JLabel lblHint = new JLabel("Thermal preview scales automatically to printer");
+        // Format hint badge on top
+        JLabel lblHint = new JLabel("Thermal preview scales automatically to printer", SwingConstants.CENTER);
         lblHint.setFont(AppTheme.font(Font.PLAIN, 11));
         lblHint.setForeground(AppTheme.TEXT_MUTED);
-        footer.add(lblHint, BorderLayout.WEST);
+        footer.add(lblHint, BorderLayout.NORTH);
 
-        // Buttons on right
+        // Buttons below
         JPanel btnPanel = new JPanel(new FlowLayout(FlowLayout.RIGHT, 10, 0));
         btnPanel.setOpaque(false);
 
@@ -138,7 +138,7 @@ public class InvoiceDialog extends JDialog {
 
         btnPanel.add(btnClose);
         btnPanel.add(btnPrintThermal);
-        footer.add(btnPanel, BorderLayout.EAST);
+        footer.add(btnPanel, BorderLayout.SOUTH);
 
         root.add(footer, BorderLayout.SOUTH);
         setContentPane(root);
