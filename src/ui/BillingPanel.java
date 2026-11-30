@@ -752,6 +752,14 @@ public class BillingPanel extends JPanel {
                 updateCashCalculations();
             }
         });
+        txtCashPaid.getDocument().addDocumentListener(new javax.swing.event.DocumentListener() {
+            @Override
+            public void insertUpdate(javax.swing.event.DocumentEvent e) { updateCashCalculations(); }
+            @Override
+            public void removeUpdate(javax.swing.event.DocumentEvent e) { updateCashCalculations(); }
+            @Override
+            public void changedUpdate(javax.swing.event.DocumentEvent e) { updateCashCalculations(); }
+        });
 
         btnPayPrint.addActionListener(e -> completeSale());
 
