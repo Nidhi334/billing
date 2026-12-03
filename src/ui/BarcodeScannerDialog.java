@@ -42,6 +42,13 @@ public class BarcodeScannerDialog extends JDialog {
         loadProducts();
         initComponents();
         setupShortcuts();
+
+        addWindowListener(new WindowAdapter() {
+            @Override
+            public void windowOpened(WindowEvent e) {
+                SwingUtilities.invokeLater(() -> txtScanInput.requestFocusInWindow());
+            }
+        });
     }
 
     private void loadProducts() {
